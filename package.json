@@ -1,7 +1,7 @@
 {
-  "name": "@hypnosis/ssh-mcp-server",
-  "version": "2.3.3",
-  "mcpName": "io.github.hypnosis/ssh-mcp-server",
+  "name": "@stevenzxs/ssh-mcp-server",
+  "version": "2.3.4",
+  "mcpName": "io.github.stevenzxs/ssh-mcp-server",
   "description": "SSH MCP server for AI agents — remote commands, file transfer, log search and server audits through OpenSSH, with destructive-command checks. Works with Claude Code, Codex, Gemini CLI and any MCP client.",
   "type": "module",
   "main": "./dist/index.js",
@@ -87,15 +87,15 @@
     "server-audit",
     "log-search"
   ],
-  "author": "hypnosis",
+  "author": "stevenzxs",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hypnosis/ssh-mcp-server.git"
+    "url": "git+https://github.com/stevenzxs/ssh-mcp-server.git"
   },
-  "homepage": "https://github.com/hypnosis/ssh-mcp-server#readme",
+  "homepage": "https://github.com/stevenzxs/ssh-mcp-server#readme",
   "bugs": {
-    "url": "https://github.com/hypnosis/ssh-mcp-server/issues"
+    "url": "https://github.com/stevenzxs/ssh-mcp-server/issues"
   },
   "publishConfig": {
     "access": "public",
