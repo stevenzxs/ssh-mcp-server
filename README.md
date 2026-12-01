@@ -19,7 +19,7 @@ It uses the OpenSSH client already on your machine: your keys, your `~/.ssh/conf
 
 Works with Claude Code, Codex CLI, Cline, opencode, Gemini CLI, Qwen Code, Hermes and other MCP clients.
 
-[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dio.github.hypnosis%2Fssh-mcp-server%26version%3Dlatest&query=%24.servers%5B0%5D.server.version&style=flat-square&logo=modelcontextprotocol&logoColor=white&label=MCP%20Registry&color=0F172A)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.hypnosis/ssh-mcp-server&version=latest) [![Glama](https://glama.ai/mcp/servers/hypnosis/ssh-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/hypnosis/ssh-mcp-server) [![Smithery](https://img.shields.io/badge/Smithery-install-EA580C?style=flat-square)](https://smithery.ai/servers/hypnosis/ssh-mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@hypnosis/ssh-mcp-server?style=flat-square&logo=npm&logoColor=white&color=2EA043&label=downloads)](https://www.npmjs.com/package/@hypnosis/ssh-mcp-server) [![tests](https://img.shields.io/github/actions/workflow/status/hypnosis/ssh-mcp-server/test.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=tests)](https://github.com/hypnosis/ssh-mcp-server/actions/workflows/test.yml)
+[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dio.github.hypnosis%2Fssh-mcp-server%26version%3Dlatest&query=%24.servers%5B0%5D.server.version&style=flat-square&logo=modelcontextprotocol&logoColor=white&label=MCP%20Registry&color=0F172A)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.hypnosis/ssh-mcp-server&version=latest) [![Glama](https://glama.ai/mcp/servers/hypnosis/ssh-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/hypnosis/ssh-mcp-server) [![Smithery](https://img.shields.io/badge/Smithery-install-EA580C?style=flat-square)](https://smithery.ai/servers/hypnosis/ssh-mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@stevenzxs/ssh-mcp-server?style=flat-square&logo=npm&logoColor=white&color=2EA043&label=downloads)](https://www.npmjs.com/package/@stevenzxs/ssh-mcp-server) [![tests](https://img.shields.io/github/actions/workflow/status/hypnosis/ssh-mcp-server/test.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=tests)](https://github.com/hypnosis/ssh-mcp-server/actions/workflows/test.yml)
 
 **[Install](#install-in-30-seconds) · [Tools](#tools) · [Setup](#set-up-the-ssh-mcp-server) · [Security](#destructive-command-protection-for-ai-agents) · [Roadmap](#ssh-mcp-server-roadmap) · [Docs](docs/tools.md) · [Changelog](CHANGELOG.md)**
 
@@ -30,7 +30,7 @@ Works with Claude Code, Codex CLI, Cline, opencode, Gemini CLI, Qwen Code, Herme
 No global installation required. `npx` downloads the package on first use:
 
 ```bash
-npx -y @hypnosis/ssh-mcp-server
+npx -y @stevenzxs/ssh-mcp-server@2.3.4
 ```
 
 Add it to your MCP client — **Claude Code**, for example — for every project:
@@ -38,7 +38,7 @@ Add it to your MCP client — **Claude Code**, for example — for every project
 ```bash
 claude mcp add ssh -s user \
   -e SSH_PROFILES_FILE="$HOME/.claude/ssh-profiles.json" \
-  -- npx -y @hypnosis/ssh-mcp-server
+  -- npx -y @stevenzxs/ssh-mcp-server@2.3.4
 ```
 
 Or write it by hand — the same server in the config shape most clients share:
@@ -48,7 +48,7 @@ Or write it by hand — the same server in the config shape most clients share:
   "mcpServers": {
     "ssh": {
       "command": "npx",
-      "args": ["-y", "@hypnosis/ssh-mcp-server"],
+      "args": ["-y", "@stevenzxs/ssh-mcp-server@2.3.4"],
       "env": {
         "SSH_PROFILES_FILE": "~/.claude/ssh-profiles.json"
       }
@@ -90,13 +90,13 @@ create that file first and the server comes up with your machines already loaded
 
 ### Requirements
 
-[![npm version](https://img.shields.io/npm/v/@hypnosis/ssh-mcp-server?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@hypnosis/ssh-mcp-server) [![Node.js](https://img.shields.io/node/v/@hypnosis/ssh-mcp-server?style=flat-square&logo=nodedotjs&logoColor=white&color=5FA04E)](https://nodejs.org/) [![TypeScript](https://img.shields.io/npm/dependency-version/@hypnosis/ssh-mcp-server/dev/typescript?style=flat-square&logo=typescript&logoColor=white&color=3178C6&label=typescript)](https://www.typescriptlang.org/) [![MCP SDK](https://img.shields.io/npm/dependency-version/@hypnosis/ssh-mcp-server/@modelcontextprotocol/sdk?style=flat-square&logo=modelcontextprotocol&logoColor=white&color=0F172A&label=MCP%20SDK)](https://modelcontextprotocol.io/)
+[![npm version](https://img.shields.io/npm/v/@stevenzxs/ssh-mcp-server?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@stevenzxs/ssh-mcp-server) [![Node.js](https://img.shields.io/node/v/@stevenzxs/ssh-mcp-server?style=flat-square&logo=nodedotjs&logoColor=white&color=5FA04E)](https://nodejs.org/) [![TypeScript](https://img.shields.io/npm/dependency-version/@stevenzxs/ssh-mcp-server/dev/typescript?style=flat-square&logo=typescript&logoColor=white&color=3178C6&label=typescript)](https://www.typescriptlang.org/) [![MCP SDK](https://img.shields.io/npm/dependency-version/@stevenzxs/ssh-mcp-server/@modelcontextprotocol/sdk?style=flat-square&logo=modelcontextprotocol&logoColor=white&color=0F172A&label=MCP%20SDK)](https://modelcontextprotocol.io/)
 
 **Node.js 18+** and a system `ssh` client on `PATH`. On Windows, use a key-based profile;
 password and passphrase profiles are not currently available.
 
 Prefer a pinned version, offline work, or one less registry check per launch:
-`npm install -g @hypnosis/ssh-mcp-server`, then use `ssh-mcp-server` as the command instead
+`npm install -g @stevenzxs/ssh-mcp-server@2.3.4`, then use `ssh-mcp-server` as the command instead
 of `npx`.
 
 ## Who this is for
@@ -780,7 +780,7 @@ One command; `-s user` makes the server available in every project:
 ```bash
 claude mcp add ssh -s user \
   -e SSH_PROFILES_FILE="$HOME/.claude/ssh-profiles.json" \
-  -- npx -y @hypnosis/ssh-mcp-server
+  -- npx -y @stevenzxs/ssh-mcp-server@2.3.4
 ```
 
 **Codex CLI**
@@ -788,7 +788,7 @@ claude mcp add ssh -s user \
 ```bash
 codex mcp add ssh \
   --env SSH_PROFILES_FILE="$HOME/.codex/ssh-profiles.json" \
-  -- npx -y @hypnosis/ssh-mcp-server
+  -- npx -y @stevenzxs/ssh-mcp-server@2.3.4
 ```
 
 **opencode**
@@ -801,7 +801,7 @@ Put it in `~/.config/opencode/opencode.json`:
   "mcp": {
     "ssh": {
       "type": "local",
-      "command": ["npx", "-y", "@hypnosis/ssh-mcp-server"],
+      "command": ["npx", "-y", "@stevenzxs/ssh-mcp-server@2.3.4"],
       "enabled": true,
       "environment": {
         "SSH_PROFILES_FILE": "~/.config/opencode/ssh-profiles.json"
@@ -818,7 +818,7 @@ One command, same as the others:
 ```bash
 qwen mcp add ssh \
   -e SSH_PROFILES_FILE="$HOME/.qwen/ssh-profiles.json" \
-  npx -y @hypnosis/ssh-mcp-server
+  npx -y @stevenzxs/ssh-mcp-server@2.3.4
 ```
 
 **Other MCP clients**
