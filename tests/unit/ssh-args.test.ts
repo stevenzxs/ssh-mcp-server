@@ -515,6 +515,22 @@ describe('ssh-args', () => {
       expect(normalizeLocalSpec('weird:name.txt')).toBe('./weird:name.txt');
     });
 
+    it('leaves a Windows drive-letter path with backslashes untouched', () => {
+      expect(normalizeLocalSpec('C:\\Users\\ZL\\file.py')).toBe('C:\\Users\\ZL\\file.py');
+    });
+
+    it('leaves a Windows drive-letter path with forward slashes untouched', () => {
+      expect(normalizeLocalSpec('C:/Users/ZL/file.py')).toBe('C:/Users/ZL/file.py');
+    });
+
+    it('leaves a UNC path untouched', () => {
+      expect(normalizeLocalSpec('\\\\server\\share\\file.py')).toBe('\\\\server\\share\\file.py');
+    });
+
+    it('leaves a slash-form UNC path untouched', () => {
+      expect(normalizeLocalSpec('//server/share/file.py')).toBe('//server/share/file.py');
+    });
+
     it('leaves absolute paths untouched', () => {
       expect(normalizeLocalSpec('/tmp/a:b')).toBe('/tmp/a:b');
     });

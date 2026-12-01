@@ -83,6 +83,10 @@ Key choices:
 | `concurrency` | number | — | Deprecated and ignored: `scp` has no chunk concurrency to tune |
 | `timeout` | number | — | Give up after this many milliseconds; covers verification, `chmod -R` and cleanup. No limit by default |
 
+On Windows, `local_path` may be an absolute drive path (`C:\\Users\\name\\file.txt` or
+`C:/Users/name/file.txt`) or a UNC path (`\\\\server\\share\\file.txt`). These are passed to
+`scp` as local paths; relative paths that resemble `host:path` continue to be disambiguated.
+
 Returns a text block summarizing: `remote_path`, `bytes`, `sha256` (if verified), `atomic`, `sudo`. For directories, also `files_uploaded`.
 
 ### `ssh_download`

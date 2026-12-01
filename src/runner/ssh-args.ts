@@ -330,6 +330,10 @@ export function buildRemoteSpec(host: string, remotePath: string): string {
  * clears up both ambiguities.
  */
 export function normalizeLocalSpec(localPath: string): string {
+  const isWindowsDriveAbsolute = /^[A-Za-z]:[\\/]/.test(localPath);
+  const isUncAbsolute = /^(?:\\\\|\/\/)[^\\/]+[\\/][^\\/]+(?:[\\/]|$)/.test(localPath);
+  if (isWindowsDriveAbsolute || isUncAbsolute) return localPath;
+
   const firstSlash = localPath.indexOf('/');
   const firstColon = localPath.indexOf(':');
   const colonLooksRemote = firstColon !== -1 && (firstSlash === -1 || firstColon < firstSlash);
